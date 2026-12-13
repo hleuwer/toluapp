@@ -30,13 +30,18 @@ add_executable(${progname}
 	toluabind.c
 )
 
+
 target_link_libraries(${progname}
         ${libname}
 	"${LUA_LIBRARIES}"
 )
 
-
 install(TARGETS ${progname}
                 RUNTIME DESTINATION bin
                 COMPONENT ${progname}
+)
+
+set_target_properties("tolua++52" PROPERTIES
+    BUILD_WITH_INSTALL_RPATH TRUE
+    INSTALL_RPATH "/usr/local/lib"
 )
